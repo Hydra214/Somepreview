@@ -171,13 +171,6 @@ h1.muiri {
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75);
 }
 
-.lightbox-caption {
-  color: var(--bg-card); /* Virgo Venus blush text on dark backdrop */
-  font-family: 'Cinzel', serif;
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-}
-
 /* Push arrows closer to screen edges like Carrd */
 #lightboxCarousel .carousel-control-prev,
 #lightboxCarousel .carousel-control-next {
