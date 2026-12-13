@@ -4,254 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>@MUIRINOIR — Commissions</title>
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link href="https://fonts.bunny.net/css?family=alex-brush:400|cinzel:600,700|inter:400,500,600" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
-  <style>
-
-:root {
-  --bg-outer: #6C2F3F;   /* Scorpio Rising */
-  --bg-card: #D7AAA5;    /* Virgo Venus */
-  --text-main: #241418;  /* Deep Plum Charcoal */
-  --text-muted: #52353B; /* Dusty Espresso */
-  --accent: #5A1E2E;     /* Deep Wine */
-  --border: #9E6E6B;     /* Muted Rose-Taupe */
-}
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg-outer);
-      color: var(--text-main);
-      font-family: 'Inter', sans-serif;
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    /* Main centered Carrd-style container */
-    .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      width: 100%;
-      max-width: 540px;
-      padding: 40px 30px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-    }
-
-    /* Section switching logic (mimics Carrd Section Breaks) */
-    section {
-      display: none;
-      animation: fadeIn 0.25s ease-in-out;
-    }
-
-    /* Show #home by default when no hash is targeted */
-    #home {
-      display: block;
-    }
-
-    /* When any section is targeted, hide #home and show the targeted section */
-    body:has(section:target) #home {
-      display: none;
-    }
-
-    section:target {
-      display: block !important;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Avatar / Hero Art */
-.avatar {
-  width: 240px;
-  height: 280px;
-  object-fit: cover;
-  object-position: center 15%; /* Adjust between 0% (top) and 35% until centered */
-  border-radius: 50%;
-  border: 3px solid var(--accent);
-  margin-bottom: 24px;
-}
-
-
-    /* Stacked outline buttons */
-    .btn-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 12px 16px;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      text-decoration: none;
-      font-family: 'Cinzel', serif;
-      font-size: 0.85rem;
-      letter-spacing: 0.12em;
-      transition: all 0.2s ease;
-    }
-
-    .btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background-color: rgba(197, 160, 89, 0.08);
-    }
-
-    /* Social Links Row */
-    .socials {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-  margin-bottom: 20px;
-}
-
-.socials a {
-  color: var(--text-main);
-  font-size: 1.35rem;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  line-height: 1;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.socials .fa-mug-hot {
-  transform: translateY(-2px); /* Nudges the mug up to align optically */
-}
-
-.socials a:hover {
-  color: var(--accent);
-  transform: translateY(-2px);
-}
-
-
-    /* Headings & Text */
-    h1, h2 {
-      font-family: 'Cinzel', serif;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-    }
-
-    h1 {
-      font-size: 1.6rem;
-      margin-bottom: 6px;
-    }
-
-    h2 {
-      font-size: 1.3rem;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-
-    h1.muiri {
-      font-family: 'Alex Brush', handwriting;
-      letter-spacing: 0em;
-    }
-
-    .subtitle {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    /* Sub-page content alignment */
-    .content-left {
-      text-align: left;
-      font-size: 0.92rem;
-      margin-bottom: 24px;
-    }
-
-    .content-left h3 {
-      color: var(--accent);
-      font-size: 1rem;
-      margin: 16px 0 6px;
-    }
-
-    .content-left ul {
-      padding-left: 20px;
-      color: var(--text-muted);
-    }
-
-    /* Gallery Grid */
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .gallery img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border: 1px solid var(--border);
-    }
-
-    /* Pricing Tiers */
-    .tier {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      border: 1px solid var(--border);
-      padding: 12px;
-      margin-bottom: 12px;
-      text-align: left;
-    }
-
-    .tier img {
-      width: 80px;
-      height: 80px;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
-    .tier-info h3 {
-      margin: 0 0 4px;
-      font-size: 1rem;
-      color: var(--text-main);
-    }
-
-    .price {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* Queue Badges */
-    .queue-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 8px;
-      font-size: 0.9rem;
-    }
-
-    .status {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .btn-back {
-      margin-top: 10px;
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-  </style>
 </head>
 <body>
 
@@ -273,17 +29,17 @@
 
 <div class="socials">
   <!-- Bluesky -->
-  <a href="https://bsky.app" target="_blank" rel="noopener" aria-label="Bluesky">
+  <a href="https://bsky.app/profile/muirinoir.bsky.social" target="_blank" rel="noopener" aria-label="Bluesky">
     <i class="fa-brands fa-bluesky"></i>
   </a>
 
   <!-- X / Twitter -->
-  <a href="#" target="_blank" rel="noopener" aria-label="X (Twitter)">
+  <a href="https://x.com/muiri_noir" target="_blank" rel="noopener" aria-label="X (Twitter)">
     <i class="fa-brands fa-x-twitter"></i>
   </a>
 
   <!-- Ko-fi (using coffee mug icon since Ko-fi isn't in Font Awesome Free) -->
-  <a href="#" target="_blank" rel="noopener" aria-label="Ko-fi">
+  <a href="https://app.lava.top/muiri_noir?sort=all" target="_blank" rel="noopener" aria-label="Ko-fi">
     <i class="fa-solid fa-mug-hot"></i>
   </a>
 
