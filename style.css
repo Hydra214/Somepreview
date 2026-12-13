@@ -9,6 +9,9 @@
 
 body {
   background-color: var(--bg-outer);
+  background-image: linear-gradient(rgba(94, 42, 52, 0.6), rgba(94, 42, 52, 0.6)),url(pex.jpg)!important;
+  background-size: cover;
+  background-position: center;
   color: var(--text-main);
   font-family: 'Inter', sans-serif;
   line-height: 1.6;
