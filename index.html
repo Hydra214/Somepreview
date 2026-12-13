@@ -2,166 +2,211 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>@MUIRINOIR — Commissions</title>
+
+  <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <!-- Font Awesome (for Bluesky, X, Mug, Envelope icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"/>
   <link rel="preconnect" href="https://fonts.bunny.net"/>
   <link href="https://fonts.bunny.net/css?family=alex-brush:400|cinzel:600,700|inter:400,500,600" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"/>
+  <!-- Your Custom Theme CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
 
-  <main class="card">
+<body class="d-flex justify-content-center align-items-center min-vh-100 p-3">
 
-    <!-- HOME VIEW -->
+  <main class="carrd-card text-center w-100">
+
+    <!-- ================= HOME ================= -->
     <section id="home">
-      <!-- Replace src with her artwork filename, e.g., "hero.jpg" -->
-      <img src="https://raw.githubusercontent.com/Hydra214/Somepreview/refs/heads/main/muiriheader.webp" alt="MuiriNoir Featured Art" class="avatar">
+      <img src="muiriheader.webp" 
+           alt="MuiriNoir Featured Art" 
+           class="avatar mx-auto d-block mb-4">
 
-      <nav class="btn-stack">
-        <a href="#works" class="btn">GALLERY</a>
-        <a href="#pricing" class="btn">PRICING</a>
-        <!-- Replace href with her Google Form, VGen, or Artistree URL -->
-        <a href="https://google.com" target="_blank" rel="noopener" class="btn">COMMISSION FORM</a>
-        <a href="#tos" class="btn">TOS</a>
-        <a href="#queue" class="btn">QUEUE</a>
-      </nav>
-
-<div class="socials">
-  <!-- Bluesky -->
-  <a href="https://bsky.app/profile/muirinoir.bsky.social" target="_blank" rel="noopener" aria-label="Bluesky">
-    <i class="fa-brands fa-bluesky"></i>
-  </a>
-
-  <!-- X / Twitter -->
-  <a href="https://x.com/muiri_noir" target="_blank" rel="noopener" aria-label="X (Twitter)">
-    <i class="fa-brands fa-x-twitter"></i>
-  </a>
-
-  <!-- Ko-fi -->
-  <a href="https://app.lava.top/muiri_noir?sort=all" target="_blank" rel="noopener" aria-label="Ko-fi">
-    <i class="fa-solid fa-mug-hot"></i>
-  </a>
-
-  <!-- Email -->
-  <a href="mailto:contact@example.com" aria-label="Email">
-    <i class="fa-solid fa-envelope"></i>
-  </a>
-</div>
-
-
-      <h1 class="muiri">MuiriNoir</h1>
-      <p class="subtitle">Freelance Illustrator &amp; Character Designer</p>
-    </section>
-
-    <!-- LATEST WORKS VIEW -->
-    <section id="works">
-      <h2>GALLERY</h2>
-      <div class="gallery">
-        <img src="simplecomm.png" alt="Commission Sample 1">
-        <img src="xel.png" alt="Commission Sample 2">
-        <img src="snek1finished.png" alt="Commission Sample 3">
-        <img src="elf.png" alt="Commission Sample 4">
+      <div class="d-grid gap-2 mb-4">
+        <a href="#gallery" class="btn btn-carrd">GALLERY</a>
+        <a href="#pricing" class="btn btn-carrd">PRICING</a>
+        <a href="#commission" class="btn btn-carrd">COMMISSION FORM</a>
+        <a href="#tos" class="btn btn-carrd">TOS</a>
+        <a href="#queue" class="btn btn-carrd">QUEUE</a>
       </div>
-      <a href="#home" class="btn btn-back">← BACK</a>
+
+      <div class="socials d-flex justify-content-center align-items-center gap-4 mb-3">
+        <a href="https://bsky.app/profile/muirinoir.bsky.social" aria-label="Bluesky"><i class="fa-brands fa-bluesky"></i></a>
+        <a href="https://x.com/muiri_noir" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://app.lava.top/muiri_noir?sort=all" aria-label="Ko-fi"><i class="fa-solid fa-mug-hot"></i></a>
+        <a href="#" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+
+      <h1 class="muiri mb-1">MuiriNoir</h1>
+      <p class="subtitle mb-0">Freelance Illustrator &amp; Character Designer</p>
     </section>
 
-    <!-- PRICING VIEW -->
+    <!-- ================= GALLERY ================= -->
+    <section id="gallery">
+      <h2>GALLERY</h2>
+      <div class="row row-cols-2 g-2 mb-4 gallery">
+        <div class="col">
+          <img src="simplecomm.png" alt="Commission Sample 1" class="w-100" data-bs-toggle="modal" data-bs-target="#artModal">
+        </div>
+        <div class="col">
+          <img src="xel.png" alt="Commission Sample 2" class="w-100" data-bs-toggle="modal" data-bs-target="#artModal">
+        </div>
+        <div class="col">
+          <img src="snek1finished.png" alt="Commission Sample 3" class="w-100" data-bs-toggle="modal" data-bs-target="#artModal">
+        </div>
+        <div class="col">
+          <img src="elf.png" alt="Commission Sample 4" class="w-100" data-bs-toggle="modal" data-bs-target="#artModal">
+        </div>
+      </div>
+      <a href="#home" class="btn btn-carrd btn-back w-100">&larr; BACK</a>
+    </section>
+
+    <!-- ================= PRICING ================= -->
     <section id="pricing">
       <h2>PRICING</h2>
-      <div class="tier">
-        <img src="https://placehold.co" alt="Bust example">
+
+      <div class="tier d-flex gap-3 align-items-center p-2 mb-2 text-start">
+        <img src="https://placehold.co" alt="Bust example" class="flex-shrink-0">
         <div class="tier-info">
-          <h3>Bust / Portrait — <span class="price">$50+</span></h3>
-          <p class="subtitle">Fully rendered shoulders-up character portrait with simple background.</p>
+          <h3 class="h6 mb-1">Bust / Portrait — <span class="price">$50+</span></h3>
+          <p class="small mb-0 text-muted-custom">Fully rendered shoulders-up character portrait with simple background.</p>
         </div>
       </div>
-      <div class="tier">
-        <img src="https://placehold.co" alt="Half-body example">
+
+      <div class="tier d-flex gap-3 align-items-center p-2 mb-2 text-start">
+        <img src="https://placehold.co" alt="Half-body example" class="flex-shrink-0">
         <div class="tier-info">
-          <h3>Half-Body — <span class="price">$85+</span></h3>
-          <p class="subtitle">Waist-up rendered illustration. +70% per extra character.</p>
+          <h3 class="h6 mb-1">Half-Body — <span class="price">$85+</span></h3>
+          <p class="small mb-0 text-muted-custom">Waist-up rendered illustration. +70% per extra character.</p>
         </div>
       </div>
-      <div class="tier">
-        <img src="https://placehold.co" alt="Full-body example">
+
+      <div class="tier d-flex gap-3 align-items-center p-2 mb-4 text-start">
+        <img src="https://placehold.co" alt="Full-body example" class="flex-shrink-0">
         <div class="tier-info">
-          <h3>Full-Body / Design — <span class="price">$120+</span></h3>
-          <p class="subtitle">Complete character illustration or custom design sheet.</p>
+          <h3 class="h6 mb-1">Full-Body / Design — <span class="price">$120+</span></h3>
+          <p class="small mb-0 text-muted-custom">Complete character illustration or custom design sheet.</p>
         </div>
       </div>
-      <a href="#home" class="btn btn-back">← BACK</a>
+
+      <a href="#home" class="btn btn-carrd btn-back w-100">&larr; BACK</a>
     </section>
 
-    <!-- TERMS OF SERVICE VIEW -->
+    <!-- ================= TERMS OF SERVICE ================= -->
     <section id="tos">
       <h2>TERMS OF SERVICE</h2>
-      <div class="content-left">
+      <div class="content-left text-start mb-4">
         <h3>Will Draw / Won't Draw</h3>
-        <ul>
+        <ul class="ps-3">
           <li><strong>Will Draw:</strong> OCs, fantasy, gothic/vampire themes, elves, mermaids, couples.</li>
           <li><strong>Won't Draw:</strong> Mecha, heavy armor, thingamabobs.</li>
         </ul>
 
         <h3>Payment &amp; Process</h3>
-        <ul>
+        <ul class="ps-3">
           <li>Payment via PayPal invoice (100% upfront or 50% after sketch approval).</li>
           <li>Turnaround time is 2–6 weeks depending on complexity.</li>
           <li>Up to 3 major revisions are free during the sketch phase.</li>
         </ul>
 
         <h3>Usage Rights</h3>
-        <ul>
+        <ul class="ps-3 mb-0">
           <li>All prices are for <strong>personal use</strong> only. Commercial rights start at +100%.</li>
         </ul>
       </div>
-      <a href="#home" class="btn btn-back">← BACK</a>
+      <a href="#home" class="btn btn-carrd btn-back w-100">&larr; BACK</a>
     </section>
 
-    <!-- QUEUE VIEW -->
+    <!-- ================= COMMISSION QUEUE ================= -->
     <section id="queue">
       <h2>COMMISSION QUEUE</h2>
-      <div class="queue-item">
-        <span>Slot 1 — Client A (Half-Body)</span>
-        <span class="status">Rendering</span>
+      <div class="mb-4">
+        <div class="queue-item d-flex justify-content-between p-2 mb-2">
+          <span>Slot 1 — Client A (Half-Body)</span>
+          <span class="status">Rendering</span>
+        </div>
+        <div class="queue-item d-flex justify-content-between p-2 mb-2">
+          <span>Slot 2 — Client B (Character Design)</span>
+          <span class="status">Sketching</span>
+        </div>
+        <div class="queue-item d-flex justify-content-between p-2 mb-2">
+          <span>Slot 3</span>
+          <span class="status">OPEN</span>
+        </div>
       </div>
-      <div class="queue-item">
-        <span>Slot 2 — Client B (Character Design)</span>
-        <span class="status">Sketching</span>
-      </div>
-      <div class="queue-item">
-        <span>Slot 3</span>
-        <span class="status">OPEN</span>
-      </div>
-      <a href="#home" class="btn btn-back">← BACK</a>
+      <a href="#home" class="btn btn-carrd btn-back w-100">&larr; BACK</a>
     </section>
 
   </main>
-<!-- Bootstrap Lightbox Modal -->
-<div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content bg-transparent border-0">
-      <div class="modal-body text-center p-0 position-relative">
-        <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-2" data-bs-dismiss="modal" aria-label="Close"></button>
-        <img id="modalImage" src="" class="img-fluid rounded shadow-lg" alt="Expanded artwork">
+
+  <!-- Carrd-Style Lightbox Modal with Next/Prev Controls -->
+  <div class="modal fade" id="artModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content bg-transparent border-0">
+        
+        <!-- Top Right Close Button -->
+        <button type="button" class="btn-close btn-close-white position-fixed top-0 end-0 m-4 fs-5 z-3" 
+                data-bs-dismiss="modal" aria-label="Close"></button>
+
+        <div class="modal-body p-0 text-center">
+          <div id="lightboxCarousel" class="carousel slide" data-bs-ride="false" data-bs-keyboard="true">
+            
+            <!-- Slides get injected here automatically by JS -->
+            <div class="carousel-inner" id="lightboxInner"></div>
+
+            <!-- Left / Right Arrows -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#lightboxCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#lightboxCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
-</div>
 
-<script>
-  const galleryModal = new bootstrap.Modal(document.getElementById('galleryModal'));
-  const modalImage = document.getElementById('modalImage');
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script>
+    const galleryImages = document.querySelectorAll('.gallery img');
+    const lightboxInner = document.getElementById('lightboxInner');
+    const carouselEl = document.getElementById('lightboxCarousel');
 
-  document.querySelectorAll('.gallery img').forEach(img => {
-    img.addEventListener('click', () => {
-      modalImage.src = img.src;
-      modalImage.alt = img.alt;
-      galleryModal.show();
+    // 1. Build a carousel slide for every image in .gallery
+    galleryImages.forEach((img, index) => {
+      const slide = document.createElement('div');
+      slide.className = 'carousel-item' + (index === 0 ? ' active' : '');
+      
+      slide.innerHTML = `
+        <img src="${img.src}" alt="${img.alt}" class="img-fluid lightbox-img">`;
+      lightboxInner.appendChild(slide);
+
+      // 2. Jump directly to the clicked image when opening the modal
+      img.addEventListener('click', () => {
+        const carousel = bootstrap.Carousel.getOrCreateInstance(carouselEl);
+        carousel.to(index);
+      });
     });
-  });
-</script>
+
+    // 3. Allow Left/Right arrow keys anywhere while modal is open
+    document.addEventListener('keydown', (e) => {
+      const modalOpen = document.getElementById('artModal').classList.contains('show');
+      if (!modalOpen) return;
+      const carousel = bootstrap.Carousel.getOrCreateInstance(carouselEl);
+      if (e.key === 'ArrowLeft') carousel.prev();
+      if (e.key === 'ArrowRight') carousel.next();
+    });
+  </script>
+
+
 </body>
 </html>
